@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/light_bg">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Back"
+            android:background="@android:color/transparent"
+            android:textColor="@color/primary_blue" />
+
+        <TextView
+            android:id="@+id/tvRoomTitle"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="ROOM 101"
+            android:gravity="center"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary_blue" />
+
+        <Space android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="64dp" />
+    </LinearLayout>
+
+    <!-- TV / AC Toggle -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/search_bg"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <Button
+            android:id="@+id/btnModeTv"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:text="TV"
+            android:background="@drawable/btn_primary"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/btnModeAc"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:text="AC"
+            android:background="@android:color/transparent"
+            android:textColor="@color/gray" />
+    </LinearLayout>
+
+    <!-- Status Panel -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/status_panel_bg"
+        android:padding="16dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="24dp">
+
+        <View
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:background="@drawable/circle_btn"
+            android:backgroundTint="@color/accent_green"
+            android:layout_marginEnd="12dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvStatusLine1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TV Status: OFF"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatusLine2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Channel: 1 | Vol: 24"
+                android:textColor="@color/white" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- TV Layout Container -->
+    <LinearLayout
+        android:id="@+id/layoutTvRemote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="32dp">
+
+            <Button
+                android:id="@+id/btnTvPower"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/power_btn_bg"
+                android:text="PWR"
+                android:textColor="@color/white"
+                android:layout_marginEnd="20dp"/>
+
+            <Button
+                android:id="@+id/btnTvSettings"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/circle_btn"
+                android:text="SET"
+                android:layout_marginEnd="20dp" />
+
+            <Button
+                android:id="@+id/btnTvBack"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/circle_btn"
+                android:text="BACK" />
+        </LinearLayout>
+
+        <GridLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:rowCount="3"
+            android:columnCount="3"
+            android:layout_marginBottom="32dp">
+
+            <Space android:layout_width="60dp" android:layout_height="60dp" />
+            <Button android:id="@+id/btnTvUp" android:layout_width="60dp" android:layout_height="60dp" android:background="@drawable/circle_btn" android:text="UP" />
+            <Space android:layout_width="60dp" android:layout_height="60dp" />
+
+            <Button android:id="@+id/btnTvLeft" android:layout_width="60dp" android:layout_height="60dp" android:background="@drawable/circle_btn" android:text="LEFT" />
+            <Button android:id="@+id/btnTvOk" android:layout_width="70dp" android:layout_height="70dp" android:background="@drawable/circle_btn" android:text="OK" android:textStyle="bold" />
+            <Button android:id="@+id/btnTvRight" android:layout_width="60dp" android:layout_height="60dp" android:background="@drawable/circle_btn" android:text="RIGHT" />
+
+            <Space android:layout_width="60dp" android:layout_height="60dp" />
+            <Button android:id="@+id/btnTvDown" android:layout_width="60dp" android:layout_height="60dp" android:background="@drawable/circle_btn" android:text="DOWN" />
+            <Space android:layout_width="60dp" android:layout_height="60dp" />
+        </GridLayout>
+
+    </LinearLayout>
+
+    <!-- AC Layout Container (Hidden initially) -->
+    <LinearLayout
+        android:id="@+id/layoutAcRemote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:background="@drawable/btn_primary"
+        android:backgroundTint="#111111"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/search_bg"
+            android:backgroundTint="@color/accent_green"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:gravity="center"
+            android:layout_marginBottom="24dp">
+            
+            <TextView
+                android:id="@+id/tvAcTemp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="24°C"
+                android:textSize="48sp"
+                android:textStyle="bold"
+                android:textColor="@color/black" />
+            <TextView
+                android:id="@+id/tvAcInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mode: Cool | Fan: Auto"
+                android:textColor="@color/black" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnAcPower"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/power_btn_bg"
+            android:text="PWR"
+            android:textColor="@color/white"
+            android:layout_marginBottom="16dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+            <Button android:id="@+id/btnAcMode" android:layout_width="100dp" android:layout_height="wrap_content" android:text="MODE" android:layout_marginEnd="16dp"/>
+            <Button android:id="@+id/btnAcSpeed" android:layout_width="100dp" android:layout_height="wrap_content" android:text="SPEED" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+            <Button android:id="@+id/btnAcTempDown" android:layout_width="60dp" android:layout_height="60dp" android:background="@drawable/circle_btn" android:text="-" android:textSize="24sp" android:layout_marginEnd="16dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TEMP" android:textColor="@color/white" android:layout_marginEnd="16dp"/>
+            <Button android:id="@+id/btnAcTempUp" android:layout_width="60dp" android:layout_height="60dp" android:background="@drawable/circle_btn" android:text="+" android:textSize="24sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

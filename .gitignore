@@ -1,0 +1,20 @@
+# Python
+Backend/venv/
+Backend/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+
+# Android
+App frontend/build/
+App frontend/.gradle/
+App frontend/local.properties
+App frontend/.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
